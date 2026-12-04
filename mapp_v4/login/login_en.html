@@ -11,28 +11,30 @@
 
   <title>Home | Geolytix MAPP</title>
 
-  <link rel="icon" type="image/x-icon" href="https://geolytix.github.io/xyz/public/icons/favicon.ico" />
+  <link rel="icon" type="image/x-icon" href="https://geolytix.github.io/public/icons/favicon.svg" />
   <link rel="stylesheet" href="https://geolytix.github.io/public/mapp_v4/app.css" />
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
 </head>
 
 <body>
+  <div class="hex-decoration">
+    <img src="https://geolytix.github.io/public/mapp_v4/mapp_hex.svg" alt="Orange Hex">
+  </div>
   <main>
-
     <div class="form-container">
       <div class="form-container__inner">
         <div class="flow">
           <div class="text-align-center">
-            <div class="gap-bottom-600">
-              <img src="https://geolytix.github.io/public/mapp/mapp_logo.svg" class="logo" alt="Geolytix logo">
+            <div class="gap-bottom-700 gap-top-600">
+              <img src="https://geolytix.github.io/public/mapp_v4/mapp_logo.svg" class="logo" alt="Geolytix logo">
             </div>
 
-             <h1 class="form-container__title">Login to your account</h1>
+             <h1 class="form-container__title">Sign in to Geolytix</h1>
           </div>
 
           <form action="{{dir}}/api/user/login" method="post" class="[ form-box panel ] [ flow ]">
-    
+
             <input style="display: none;" name="login" value=true>
 
             <div class="form-field">
@@ -55,12 +57,12 @@
           <p class="msg">{{msg}}</p>
 
           <div class="text-align-center">
-             <p class="text-300"><a href="{{dir}}/api/user/register?reset=true">Forgot your password?</a></p> 
+             <p class="text-300"><a href="{{dir}}/api/user/register?reset=true">Forgot your password?</a></p>
           </div>
           <div class="text-align-center">
             <p class="text-300"><a href="https://github.com/GEOLYTIX/xyz">Powered By xyz</a></p>
              <p class="text-300">
-              <a href="https://geolytix.github.io/public/mapp_v4/terms.html">Terms of Service</a> &#x2022; 
+              <a href="https://geolytix.github.io/public/mapp_v4/terms.html">Terms of Service</a> &#x2022;
               <a href="https://geolytix.github.io/public/mapp_v4/privacy.html">Privacy Policy</a>
             </p>
           </div>

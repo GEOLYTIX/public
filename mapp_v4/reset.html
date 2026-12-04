@@ -11,7 +11,7 @@
 
   <title>Password reset | Geolytix MAPP</title>
 
-  <link rel="icon" type="image/x-icon" href="https://geolytix.github.io/public/favicon_mapp.ico" />
+  <link rel="icon" type="image/x-icon" href="https://geolytix.github.io/public/icons/favicon.svg" />
   <link rel="stylesheet" href="https://geolytix.github.io/public/mapp_v4/app.css" />
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
@@ -20,20 +20,22 @@
 </head>
 
 <body>
+  <div class="hex-decoration">
+    <img src="https://geolytix.github.io/public/mapp_v4/mapp_hex.svg" alt="Orange Hex">
+  </div>
   <main>
-
     <div class="form-container">
       <div class="form-container__inner">
         <div class="flow">
           <div class="text-align-center">
             <div class="gap-bottom-600">
-              <img src="https://geolytix.github.io/public/mapp/mapp_logo.svg" class="logo" alt="Geolytix logo">
+              <img src="https://geolytix.github.io/public/mapp_v4/mapp_logo.svg" class="logo" alt="Geolytix logo">
             </div>
 
             <h1 class="form-container__title">Reset your password</h1>
             <p>We'll get you back into your account</p>
           </div>
-            
+
           <form method="post" class="[ form-box panel ] [ flow ]">
 
             <input style="display:none;" name="language" required value="en">
@@ -52,7 +54,7 @@
                   <span id="toggle_password" class="toggle-password material-symbols-outlined">visibility_off</span>
                 </div>
               </div>
-  
+
               <div class="form-field">
                 <label>Confirm Password</label>
                 <div class="password-container">
@@ -62,7 +64,7 @@
                     class="toggle-password material-symbols-outlined">visibility_off</span>
                 </div>
               </div>
-  
+
               <p id="password_match_message"></p>
 
             <button class="button disabled" id="submitbutton" type="submit" formaction="register">
