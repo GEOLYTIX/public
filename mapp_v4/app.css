@@ -1,11 +1,6 @@
 header {
   display: flex;
   justify-content: center;
-
-  &.column{
-    flex-direction: column;
-    align-items: center;
-  }
 }
 
 .flow>*+* {
@@ -126,11 +121,11 @@ img:not([alt]) {
 }
 
 :root {
-  --color-primary: black;
+  --color-primary: #401505;
   --color-primary-light: #9AABBC;
   --color-primary-mid: #4d5e71;
-  --color-secondary: #ffc4a0;
-  --color-secondary-dark: black;
+  --color-secondary: #EC602D;
+  --color-secondary-dark: #401505;
   --color-light: #ffffff;
   --color-dark: #003D57;
   --color-cream: #E3D2C1;
@@ -138,9 +133,7 @@ img:not([alt]) {
   --color-light-gray: #F7F8FA;
   --color-regular-gray: #F0F0F0;
   --color-red: red;
-  --color-pink:#ffa8e1;
-  --color-yellow:#ffe261;
-  --font-base: "Mark Pro", Inter, sans-serif;
+  --font-base: Inter, sans-serif;
   --letter-spacing-normal: 0.1em;
   --radius-regular: 8px;
   --shadow-standard: 0px 4px 4px rgba(0, 0, 0, 0.05);
@@ -695,20 +688,6 @@ img:not([alt]) {
   }
 }
 
-@media (max-width:45em){
-  .hex-decoration{
-    display: none;
-  }
-}
-
-@media (min-width:3440px){
-  .hex-decoration{
-    scale: 2;
-    left: 287px;
-    top: 260px;
-  }
-}
-
 :root {
   --fluid-min-width: 320;
   --fluid-max-width: 1140;
@@ -767,15 +746,13 @@ img:not([alt]) {
   white-space: nowrap;
   padding: var(--size-200) var(--size-400);
   text-decoration: none;
-  background: linear-gradient(90deg,var(--color-pink)0%,var(--color-yellow)100%);
+  background: var(--button-background);
   color: var(--button-foreground);
   border-radius: var(--radius-regular);
   transition: var(--transition-standard);
   border: none;
   cursor: pointer;
-  text-align: center;
-  font-family: bitblox, Inter;
-  margin-left: 25%;
+  text-align: center
 }
 
 .button.disabled {
@@ -784,20 +761,10 @@ img:not([alt]) {
 }
 
 .button:hover {
-  background:  linear-gradient(90deg,var(--color-yellow)0%,var(--color-pink)100%);
-}
-
- .decor-holder{
-  float: left;
-  position: absolute;
-  top: -0%;
-  overflow: hidden;
-  height: 100%;
- }
-
-.hex-decoration{
-  transform: scaleX(-1);
-  position: fixed;
+  --button-background: var(--color-secondary-dark);
+  --button-foreground: var(--color-secondary);
+  box-shadow: none;
+  color: var(--button-foreground)
 }
 
 .button--outline {
@@ -813,11 +780,7 @@ img:not([alt]) {
 
 .form-box .button {
   display: block;
-  width: 50%
-}
-
-.form-box div{
-
+  width: 100%
 }
 
 .form-box p {
@@ -841,13 +804,11 @@ img:not([alt]) {
 .form-container__inner {
   width: 100%;
   max-width: 30rem;
-  margin: 0 auto;
-  isolation: isolate;
+  margin: 0 auto
 }
 
 .form-container__title {
-  font-size: var(--text-700);
-  color: black;
+  font-size: var(--text-700)
 }
 
 .form-field {
@@ -946,47 +907,15 @@ body {
   src: local(''), url(https://geolytix.github.io/public/fonts/inter-v2-latin-600.woff2) format('woff2'), url(https://geolytix.github.io/public/fonts/inter-v2-latin-600.woff) format('woff')
 }
 
-@font-face{
-  font-family: bitblox;
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: local(''), url('https://geolytix.github.io/public/fonts/bitblox_monospaced-webfont.woff2') format('woff2'), url('https://geolytix.github.io/public/fonts/bitblox_monospaced-webfont.woff') format('woff');
-}
-
-@font-face{
-  font-family: "Mark Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: local(''), url('https://geolytix.github.io/public/fonts/mark-pro.woff2') format('woff2'), url('https://geolytix.github.io/public/fonts//mark-pro.woff') format('woff');
-}
-
-@font-face{
-  font-family: "Mark Pro";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: local(''), url('https://geolytix.github.io/public/fonts/MarkPro-Bold.woff2') format('woff2'), url('https://geolytix.github.io/public/fonts/MarkPro-Bold.woff') format('woff');
-}
-
 body {
   font-family: var(--font-base);
   font-size: var(--step-0);
   color: var(--color-primary-mid)
 }
 
-.password-show {
+.password-show { 
   display: flex;
   align-items: center;
-}
-
-.login-heading{
-  font-size: 3em;
-  font-weight: bold;
-  color: black;
-  margin-bottom: 60px;
-  margin-top: 10px;
 }
 
 h1,
@@ -1085,8 +1014,8 @@ a {
   /* CSS triangle */
   border-color: rgba(55, 64, 70, 0.9) transparent transparent transparent;
   transition-duration: 0s;
-  /* If the mouse leaves the element,
-                              the transition effects for the
+  /* If the mouse leaves the element, 
+                              the transition effects for the 
                               tooltip arrow are "turned off" */
   transform-origin: top;
   /* Orientation setting for the
@@ -1107,7 +1036,7 @@ a {
   transform: translate(-50%, -5px) scale(1);
 }
 
-/*
+/* 
   Arrow slide down effect only on focus (NOT on unfocus)
 */
 [data-tooltip]:focus-within:after {
@@ -1121,7 +1050,7 @@ a {
   display: flex;
   justify-content: flex-end;
   position: relative;
-  padding-top: 0.5em;
+  padding-top: 2em;
   padding-right: 2em;
 }
 
@@ -1148,7 +1077,7 @@ label[for=language]::after {
   width: 35px;
   height: 100%;
   display: block;
-  background: #F79646 url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAOBAMAAAGq7RFVAAAAJ1BMVEX///////////////////////////////////////////////////9Ruv0SAAAADHRSTlMACAoREoKDt7y9zc5qtZoyAAAAcklEQVQIHQXBsQnCUAAFwFOCCKbIABaWERzi1yaFAzmEpHYEC8GUKVQEkbyhvOOkZqdWt0/QYKqLzQeF7dv6y/RLwa2wYtk4Xxxe+t8yd1WuM/rcUc2gYHEeoP02umSgTR50ybBPRuiSZAS6ZAQ4jgCAPyjYJiRH4fymAAAAAElFTkSuQmCC') no-repeat center center;
+  background: #ec602d url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAOBAMAAAGq7RFVAAAAJ1BMVEX///////////////////////////////////////////////////9Ruv0SAAAADHRSTlMACAoREoKDt7y9zc5qtZoyAAAAcklEQVQIHQXBsQnCUAAFwFOCCKbIABaWERzi1yaFAzmEpHYEC8GUKVQEkbyhvOOkZqdWt0/QYKqLzQeF7dv6y/RLwa2wYtk4Xxxe+t8yd1WuM/rcUc2gYHEeoP02umSgTR50ybBPRuiSZAS6ZAQ4jgCAPyjYJiRH4fymAAAAAElFTkSuQmCC') no-repeat center center;
   pointer-events: none;
 }
 
