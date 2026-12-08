@@ -188,7 +188,19 @@
       {
         data: data,
         rowFormatter: row => {
-          const user = row.getData()
+          const user = row.getData();
+
+          // Remove IP address from access log values.
+          if (user.accessLog) {
+            // Check if user.accessLog is an array.If not, make it one.
+            if (!Array.isArray(user.accessLog)) {
+              user.accessLog = [user.accessLog];
+            }
+            // Data in form of YYYY-MM-DDTHH:MM:SS@IP_ADDRESS
+            user.accessLog = user.accessLog.map(entry => // Find the @ and split
+              entry.includes('@') ? entry.split('@')[0] : entry
+            );
+          }
 
           // Highlight user row.
           row.getElement().style.backgroundColor = user.email === params.email && '#fff9c4'
@@ -308,8 +320,6 @@
             field: 'access_log',
             title: 'Access Log',
             vertAlign: 'middle',
-            headerTooltip: 'Click last access log entry for full access log array.',
-            cellClick: getAccessLog,
             resizable: false,
             responsive: 1 // Hide first
           },
