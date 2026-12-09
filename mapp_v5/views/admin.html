@@ -190,18 +190,6 @@
         rowFormatter: row => {
           const user = row.getData();
 
-          // Remove IP address from access log values.
-          if (user.accessLog) {
-            // Check if user.accessLog is an array.If not, make it one.
-            if (!Array.isArray(user.accessLog)) {
-              user.accessLog = [user.accessLog];
-            }
-            // Data in form of YYYY-MM-DDTHH:MM:SS@IP_ADDRESS
-            user.accessLog = user.accessLog.map(entry => // Find the @ and split
-              entry.includes('@') ? entry.split('@')[0] : entry
-            );
-          }
-
           // Highlight user row.
           row.getElement().style.backgroundColor = user.email === params.email && '#fff9c4'
 
@@ -320,6 +308,8 @@
             field: 'access_log',
             title: 'Access Log',
             vertAlign: 'middle',
+            // Entries are `YYYY-MM-DDTHH:MM:SS@<ip>`; show the time only.
+            formatter: cell => cell.getValue()?.split('@')[0] ?? '',
             resizable: false,
             responsive: 1 // Hide first
           },
@@ -491,17 +481,6 @@
       const row = cell.getRow();
 
       row.reformat();
-    };
-
-    async function getAccessLog(e, cell) {
-
-      const user = cell.getData();
-
-      const response = await xhrPromise(`${document.head.dataset.dir}/api/user/log?email=${user.email}`);
-
-      if (response.err) return console.error(response.err);
-
-      alert(response.access_log.join('\n'));
     };
 
     async function rowDelete(e, cell) {
