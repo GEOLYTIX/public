@@ -188,7 +188,7 @@
       {
         data: data,
         rowFormatter: row => {
-          const user = row.getData()
+          const user = row.getData();
 
           // Highlight user row.
           row.getElement().style.backgroundColor = user.email === params.email && '#fff9c4'
@@ -308,8 +308,8 @@
             field: 'access_log',
             title: 'Access Log',
             vertAlign: 'middle',
-            headerTooltip: 'Click last access log entry for full access log array.',
-            cellClick: getAccessLog,
+            // Entries are `YYYY-MM-DDTHH:MM:SS@<ip>`; show the time only.
+            formatter: cell => cell.getValue()?.split('@')[0] ?? '',
             resizable: false,
             responsive: 1 // Hide first
           },
@@ -481,17 +481,6 @@
       const row = cell.getRow();
 
       row.reformat();
-    };
-
-    async function getAccessLog(e, cell) {
-
-      const user = cell.getData();
-
-      const response = await xhrPromise(`${document.head.dataset.dir}/api/user/log?email=${user.email}`);
-
-      if (response.err) return console.error(response.err);
-
-      alert(response.access_log.join('\n'));
     };
 
     async function rowDelete(e, cell) {
